@@ -1,0 +1,24 @@
+[project]
+name = "maternal_and_child_health_advisor"
+version = "0.1.0"
+description = "maternal_and_child_health_advisor using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.152.0,<1.0.0",
+    "streamlit>=1.0.0,<2.0.0"
+]
+
+[project.scripts]
+maternal_and_child_health_advisor = "maternal_and_child_health_advisor.main:run"
+run_crew = "maternal_and_child_health_advisor.main:run"
+train = "maternal_and_child_health_advisor.main:train"
+replay = "maternal_and_child_health_advisor.main:replay"
+test = "maternal_and_child_health_advisor.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

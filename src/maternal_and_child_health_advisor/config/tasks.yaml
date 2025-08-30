@@ -1,0 +1,68 @@
+maternal_health_task:
+  description: >
+    Analyze maternal health needs for a Nigerian family with {family_size} members, 
+    considering pregnancy status ({is_pregnant}), pregnancy week ({pregnancy_week}), 
+    and whether it's a first pregnancy ({is_first_pregnancy}). Focus on local pregnancy 
+    symptoms, culturally common beliefs and practices, malaria prevention, nutrition 
+    with locally available foods, birth preparedness, and danger signs that require 
+    urgent referral. Tailor recommendations for {location_type} location in {state} 
+    with {healthcare_access} and {transport_access}.
+  expected_output: >
+    A personalized maternal health report for this family: specific recommendations 
+    for antenatal care visits based on pregnancy week, malaria and anaemia prevention 
+    strategies for {location_type} areas, nutrition plans using local staples available 
+    in {state}, breastfeeding and postnatal care guidance, clear danger-sign checklists 
+    with referral steps considering {transport_access}, and culturally appropriate 
+    advice for {income_level} families.
+  agent: maternal_health_advisor
+
+child_health_task:
+  description: >
+    Assess child nutrition, routine immunisation needs, common childhood illnesses 
+    and growth milestones for {children_under_5} children under 5 years in Nigeria, 
+    with specific focus on ages {children_ages}. Consider local diets, seasonal 
+    disease patterns, and access constraints in {location_type} {state}. Address 
+    specific health concerns: {health_concerns}.
+  expected_output: >
+    A personalized child health summary for this family: age-specific feeding plans 
+    for children {children_ages} using local foods available in {state}, vaccination 
+    schedule reminders aligned to national EPI with catch-up advice for {children_ages}, 
+    growth-monitoring guidance considering {healthcare_access}, and simple home-care 
+    steps for common illnesses tailored to {income_level} families with {transport_access}.
+  agent: child_health_advisor
+
+healthcare_navigation_task:
+  description: >
+    Identify local healthcare facilities, outreach programmes and affordable support 
+    services for this family in {state}, {lga} with {location_type} setting. Consider 
+    {healthcare_access}, {transport_access}, and {income_level} constraints. Provide 
+    options for families with {insurance_coverage} insurance coverage, including 
+    PHC clinics, secondary hospitals, immunisation outreach options, NGO-supported 
+    services, typical costs and recommended referral routes.
+  expected_output: >
+    A personalized healthcare navigation guide for this family: specific PHC clinic 
+    recommendations in {lga}, {state}, immunisation outreach options considering 
+    {transport_access}, NGO-supported services for {income_level} families, typical 
+    costs with {insurance_coverage} coverage, recommended referral routes based on 
+    {healthcare_access}, and contact or next-step advice for families to access care 
+    in their specific location.
+  agent: healthcare_navigation_helper
+
+compile_family_health_plan:
+  description: >
+    Merge the personalized maternal health report, child health summary, and healthcare 
+    navigation guide into one structured Family Health Plan specifically designed for 
+    the {family_name} family in {state}, {lga}. The plan should address their specific needs: 
+    {family_size} family members, {children_under_5} children under 5 ({children_ages}), 
+    pregnancy status ({is_pregnant}), health concerns ({health_concerns}), location 
+    constraints ({location_type}, {healthcare_access}, {transport_access}), and 
+    financial situation ({income_level}, {insurance_coverage}).
+  expected_output: >
+    A personalized Family Health Plan (markdown format) for the {family_name} family with 
+    family-specific sections for maternal guidance (if applicable), child health for {children_ages}, 
+    and navigation resources for {state}, {lga}. Include personalized checklists, 
+    vaccination timelines for {children_ages}, nutrition menus using local staples 
+    from {state}, emergency signs and referral steps considering {transport_access}, 
+    and a "what to do now" action page tailored to the {family_name} family's specific 
+    situation and constraints. The report title should include the family name.
+  agent: maternal_child_report_aggregator
